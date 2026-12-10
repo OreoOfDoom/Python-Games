@@ -43,58 +43,57 @@ def event_loop():
     
 class Turtle:
     
-    def __init__(a2, screen, x: int, y: int):
-        a2.x = x
-        a2.y = y
-        a2.screen = screen
-        a2.angle = 0  # Angle in degrees, starting facing right
-
-    def forward(a2, distance):
+    def __init__(self, screen, x: int, y: int):
+        self.x = x
+        self.y = y
+        self.screen = screen
+        self.angle = 0  # Angle in degrees, starting facing right
+        self.color =(0,0,0)
+    def forward(self, distance):
         
         
 
 
 
         # Calculate new position based on current angle
-        radian_angle = math.radians(a2.angle)
+        radian_angle = math.radians(self.angle)
 
-        start_x = a2.x  # Save the starting position
-        start_y = a2.y
+        start_x = self.x  # Save the starting position
+        start_y = self.y
 
         # Calculate the new position displacement
         dx = math.cos(radian_angle) * distance
         dy = math.sin(radian_angle) * distance
 
         # Update the turtle's position
-        a2.x += dx
-        a2.y -= dy
+        self.x += dx
+        self.y -= dy
 
         # Draw line to the new position
-        pygame.draw.line(a2.screen, black, (start_x, start_y), (a2.x, a2.y), 2)
+        pygame.draw.line(self.screen, self.color, (start_x, start_y), (self.x, self.y), 2)
 
-    def left(a2, angle):
+    def left(self, angle):
         # Turn left by adjusting the angle counterclockwise
-        a2.angle = (a2.angle + angle) % 360
+        self.angle = (self.angle + angle) % 360
 
 class Turtle_mover(Turtle):
     
 
-    def __init__(self, screen):
-        super().init(screen,0,0)
+    def __init__(self, screen,x: int, y: int):
+        super().__init__(screen,x,y)
         self.is_pen_up = True
     def turn_left(self, angle):
-        super().turtle.left(angle)
+        self.left(angle)
 
     def turn_right(self, angle):
-        self.turtle.right(angle)
-    color = "red"
+        self.left(-angle)
+    
 
     def set_color(self, color):
         self.color = color
-        self.turtle.color = color
 
     def move(self, distance):
-        self.turtle.forward(distance)
+        self.forward(distance)
 # def alien (name,legs,eyes,color):
     
 #     alien = Turtle
@@ -115,19 +114,29 @@ screen = pygame.display.set_mode((width, height))
 pygame.display.set_caption("Turtle Style Drawing")
 #pen_up()
 # Colors
-white = (255, 250, 55)
+white = (255, 255, 255)
 black = (0, 0, 0)
+blue = (0,0,255)
+
 #alien()
 
 screen.fill(white)
-turtle = Turtle(screen, screen.get_width() // 2, screen.get_height() // 2)  # Start at the center of the screen
-#pen_down(turtle)
-# Draw a square using turtle-style commands
-for _ in range(4):
-    turtle.forward(100)  # Move forward by 100 pixels
-    turtle.left(90)  # Turn left by 90 degrees
-boblo = Turtle_mover(turtle)
-boblo.set_color("blue")
+# turtle = Turtle(screen, screen.get_width() // 2, screen.get_height() // 2)  # Start at the center of the screen
+# #pen_down(turtle)
+# # Draw a square using turtle-style commands
+# for _ in range(4):
+#     turtle.forward(100)  # Move forward by 100 pixels
+#     turtle.left(90)  # Turn left by 90 degrees
+boblo = Turtle_mover(screen,screen.get_width() // 2, screen.get_height() // 2)
+boblo.set_color(blue)
+
+boblo.move(50)
+boblo.set_color(black)
+boblo.move(50)
+boblo.turn_left(30)
+boblo.move(50)
+boblo.turn_right(70)
+boblo.move(50)
 # Display the drawing
 
 pygame.display.flip()
