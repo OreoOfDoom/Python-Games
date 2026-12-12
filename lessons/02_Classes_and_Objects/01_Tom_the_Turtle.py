@@ -46,6 +46,7 @@ class Turtle:
     def __init__(self, screen, x: int, y: int):
         self.x = x
         self.y = y
+
         self.screen = screen
         self.angle = 0  # Angle in degrees, starting facing right
         self.color =(0,0,0)
@@ -71,7 +72,9 @@ class Turtle:
 
         # Draw line to the new position
         pygame.draw.line(self.screen, self.color, (start_x, start_y), (self.x, self.y), 2)
-
+    def findxy(self):
+        print (self.x)
+        print (self.y)
     def left(self, angle):
         # Turn left by adjusting the angle counterclockwise
         self.angle = (self.angle + angle) % 360
@@ -87,7 +90,11 @@ class Turtle_mover(Turtle):
 
     def turn_right(self, angle):
         self.left(-angle)
-    
+    def penupl():
+        boblo.penup
+    def pendownl():
+        boblo.pendown
+          
 
     def set_color(self, color):
         self.color = color
@@ -129,14 +136,18 @@ screen.fill(white)
 #     turtle.left(90)  # Turn left by 90 degrees
 boblo = Turtle_mover(screen,screen.get_width() // 2, screen.get_height() // 2)
 boblo.set_color(blue)
-
+boblo.findxy()
 boblo.move(50)
+boblo.penupl()
 boblo.set_color(black)
 boblo.move(50)
+boblo.pendownl()
 boblo.turn_left(30)
 boblo.move(50)
 boblo.turn_right(70)
+boblo.penupl()
 boblo.move(50)
+boblo.findxy()
 # Display the drawing
 
 pygame.display.flip()
