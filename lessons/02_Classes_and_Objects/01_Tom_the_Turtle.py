@@ -50,6 +50,7 @@ class Turtle:
         self.screen = screen
         self.angle = 0  # Angle in degrees, starting facing right
         self.color =(0,0,0)
+        self.ispendown = True
     def forward(self, distance):
         
         
@@ -71,10 +72,10 @@ class Turtle:
         self.y -= dy
 
         # Draw line to the new position
-        pygame.draw.line(self.screen, self.color, (start_x, start_y), (self.x, self.y), 2)
-    def findxy(self):
-        print (self.x)
-        print (self.y)
+        if self.ispendown == True:
+            pygame.draw.line(self.screen, self.color, (start_x, start_y), (self.x, self.y), 2)
+
+
     def left(self, angle):
         # Turn left by adjusting the angle counterclockwise
         self.angle = (self.angle + angle) % 360
@@ -90,17 +91,23 @@ class Turtle_mover(Turtle):
 
     def turn_right(self, angle):
         self.left(-angle)
-    def penupl():
-        boblo.penup
-    def pendownl():
-        boblo.pendown
-          
 
+    def penupl(self):
+        self.ispendown = False
+
+    def pendownl(self):
+        self.ispendown = True
+          
     def set_color(self, color):
         self.color = color
 
     def move(self, distance):
         self.forward(distance)
+
+
+def printxy(t:Turtle):
+    print (t.x , t.y)
+   
 # def alien (name,legs,eyes,color):
     
 #     alien = Turtle
@@ -136,7 +143,7 @@ screen.fill(white)
 #     turtle.left(90)  # Turn left by 90 degrees
 boblo = Turtle_mover(screen,screen.get_width() // 2, screen.get_height() // 2)
 boblo.set_color(blue)
-boblo.findxy()
+printxy(boblo)
 boblo.move(50)
 boblo.penupl()
 boblo.set_color(black)
@@ -146,8 +153,11 @@ boblo.turn_left(30)
 boblo.move(50)
 boblo.turn_right(70)
 boblo.penupl()
+printxy(boblo)
 boblo.move(50)
-boblo.findxy()
+boblo.turn_left(46)
+printxy(boblo)
+
 # Display the drawing
 
 pygame.display.flip()
